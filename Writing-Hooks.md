@@ -1,5 +1,3 @@
-## Writing Hooks
-
 Dredd can be configured to use a set of hook files (specified with the `--hookfiles` flag) that define before and after hooks for requests. Hookfiles can be in javascript or coffeescript, and must import the hook methods.
 
 Requests are identified by their `name`, which is derived from the structure of the blueprint. You can print a list of the generated names with `--names`.
