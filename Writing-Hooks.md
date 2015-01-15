@@ -31,11 +31,11 @@ after "Machines > Machines collection > Get Machines", (transaction) ->
 var hook = require('hooks');
 
 hook.before("Machines > Machines collection > Get Machines", function(transaction) {
-  console.log "before"
+  console.log("before");
 });
 
 hook.after("Machines > Machines collection > Get Machines", function(transaction) {
-  console.log "after"
+  console.log("after");
 });
 ```
 
