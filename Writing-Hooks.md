@@ -6,24 +6,48 @@ Requests are identified by their name, which is derived from the structure of th
 
 Get Names:
 
-    $ dredd single_get.md http://machines.apiary.io --names
-    info: Machines > Machines collection > Get Machines
+```sh
+$ dredd single_get.md http://machines.apiary.io --names
+info: Machines > Machines collection > Get Machines
+```
+
 Write a hookfile:
 
-    {before, after} = require 'hooks'
+**CoffeeScript**
 
-    before "Machines > Machines collection > Get Machines", (transaction) ->
-      console.log "before"
+```coffee
+{before, after} = require 'hooks'
 
-    after "Machines > Machines collection > Get Machines", (transaction) ->
-      console.log "after"
+before "Machines > Machines collection > Get Machines", (transaction) ->
+  console.log "before"
+
+after "Machines > Machines collection > Get Machines", (transaction) ->
+  console.log "after"
+```
+
+**JavaScript**
+
+```js
+var hook = require('hooks');
+
+hook.before("Machines > Machines collection > Get Machines", function(transaction) {
+  console.log "before"
+});
+
+hook.after("Machines > Machines collection > Get Machines", function(transaction) {
+  console.log "before"
+});
+```
+
 Run tests:
 
-    $ dredd single_get.md http://machines.apiary.io --hookfiles=*_hooks.*
-    info: Found Hookfiles: test_hooks.coffee
-    info: Beginning Dredd testing...
-    before
-    pass: GET /machines duration: 2965ms
-    after
-    complete: 1 passing, 0 failing, 0 errors, 0 skipped
-    complete: Tests took 2977ms
+```sh
+$ dredd single_get.md http://machines.apiary.io --hookfiles=*_hooks.*
+info: Found Hookfiles: test_hooks.coffee
+info: Beginning Dredd testing...
+before
+pass: GET /machines duration: 2965ms
+after
+complete: 1 passing, 0 failing, 0 errors, 0 skipped
+complete: Tests took 2977ms
+```
