@@ -35,7 +35,7 @@ hook.before("Machines > Machines collection > Get Machines", function(transactio
 });
 
 hook.after("Machines > Machines collection > Get Machines", function(transaction) {
-  console.log "before"
+  console.log "after"
 });
 ```
 
